@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinivasa Pesala | Senior Data Architect & Data Modelling Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --accent: #2563EB;
+    --teal: #0D9488;
+    --gold: #D97706;
+    --indigo: #4F46E5;
+    --white: #FFFFFF;
+    --off-white: #F8F9FC;
+    --text: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --tag-bg: #EFF6FF;
+    --tag-text: #1D4ED8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(11,31,58,0.97); backdrop-filter: blur(12px);
+    z-index: 100; padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; color: var(--white); font-size: 1.1rem; }
+  .nav-logo span { color: #60A5FA; }
+  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav ul li a { color: rgba(255,255,255,0.65); font-size: 0.8rem; text-decoration: none; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  nav ul li a:hover { color: #60A5FA; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(150deg, #060E1A 0%, #0B1F3A 50%, #0D2545 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 8% 60px; position: relative; overflow: hidden;
+  }
+  .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(79,70,229,0.1) 0%, transparent 70%); border-radius: 50%; }
+  .hero::after { content: ''; position: absolute; bottom: -60px; left: 8%; width: 420px; height: 420px; background: radial-gradient(circle, rgba(13,148,136,0.07) 0%, transparent 70%); border-radius: 50%; }
+  .hero-label { font-family: 'JetBrains Mono', monospace; color: #818CF8; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-label::before { content: ''; display: inline-block; width: 32px; height: 1px; background: #818CF8; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
+  .hero h1 em { color: #818CF8; font-style: normal; }
+  .hero-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.58); max-width: 640px; margin-bottom: 2.5rem; font-weight: 300; line-height: 1.75; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+  .hero-badge { background: rgba(79,70,229,0.15); border: 1px solid rgba(129,140,248,0.3); color: #A5B4FC; font-size: 0.78rem; padding: 0.35rem 0.85rem; border-radius: 100px; font-weight: 500; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--indigo); color: white; text-decoration: none; padding: 0.75rem 1.8rem; border-radius: 6px; font-weight: 500; font-size: 0.9rem; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #4338CA; transform: translateY(-1px); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.78); text-decoration: none; padding: 0.75rem 1.8rem; border-radius: 6px; font-weight: 500; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-outline:hover { border-color: #818CF8; color: #818CF8; }
+  .hero-stats { position: absolute; bottom: 50px; right: 8%; display: flex; gap: 3rem; }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--white); display: block; line-height: 1; }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.38); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section { padding: 80px 8%; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--indigo); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--indigo); }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); color: var(--navy); margin-bottom: 3rem; line-height: 1.2; }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.97rem; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-contact { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: var(--text-muted); }
+  .contact-row a { color: var(--indigo); text-decoration: none; }
+  .contact-row a:hover { text-decoration: underline; }
+  .contact-icon { width: 32px; height: 32px; border-radius: 6px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-chips { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-chip { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+  .cert-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .cert-chip h4 { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
+  .cert-chip p { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* SKILLS */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-label { color: #818CF8; }
+  #skills .section-label::after { background: #818CF8; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, background 0.2s; }
+  .skill-card:hover { border-color: rgba(129,140,248,0.4); background: rgba(255,255,255,0.07); }
+  .skill-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .skill-card-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .skill-card h3 { font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-size: 0.73rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); color: rgba(255,255,255,0.62); padding: 0.25rem 0.65rem; border-radius: 100px; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--off-white); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 15px; top: 8px; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { display: grid; grid-template-columns: 48px 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+  .timeline-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--indigo); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px; position: relative; z-index: 1; }
+  .timeline-dot.teal { background: var(--teal); }
+  .timeline-dot.gold { background: var(--gold); }
+  .timeline-body { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .timeline-meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem; }
+  .timeline-company { font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .timeline-client { font-size: 0.75rem; color: var(--indigo); font-weight: 600; background: #EEF2FF; padding: 0.15rem 0.6rem; border-radius: 4px; margin-bottom: 0.3rem; display: inline-block; }
+  .timeline-date { font-size: 0.78rem; color: var(--text-muted); background: var(--off-white); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 100px; font-family: 'JetBrains Mono', monospace; }
+  .timeline-role { font-size: 0.88rem; color: var(--indigo); font-weight: 500; margin-bottom: 1rem; }
+  .timeline-body ul { padding-left: 1.1rem; }
+  .timeline-body ul li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.45rem; line-height: 1.6; }
+  .timeline-body ul li strong { color: var(--text); font-weight: 600; }
+  .impact-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .impact-badge { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 100px; }
+  .impact-badge.blue { background: #EFF6FF; color: #1D4ED8; }
+  .impact-badge.indigo { background: #EEF2FF; color: #4338CA; }
+  .impact-badge.teal { background: #F0FDF9; color: #0F766E; }
+  .impact-badge.gold { background: #FFFBEB; color: #92400E; }
+
+  /* PROJECTS */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: box-shadow 0.25s, transform 0.2s; }
+  .project-card:hover { box-shadow: 0 12px 40px rgba(11,31,58,0.1); transform: translateY(-3px); }
+  .project-card-top { height: 8px; }
+  .project-card-top.indigo { background: var(--indigo); }
+  .project-card-top.teal { background: var(--teal); }
+  .project-card-top.gold { background: var(--gold); }
+  .project-card-top.navy { background: var(--navy); }
+  .project-card-top.blue { background: var(--accent); }
+  .project-card-body { padding: 1.5rem; background: var(--white); }
+  .project-card-body h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+  .project-domain { font-size: 0.72rem; font-weight: 600; color: var(--indigo); background: #EEF2FF; padding: 0.15rem 0.55rem; border-radius: 4px; display: inline-block; margin-bottom: 0.6rem; }
+  .project-card-body p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag { font-size: 0.72rem; background: var(--tag-bg); color: var(--tag-text); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 500; }
+  .project-link { font-size: 0.82rem; font-weight: 600; color: var(--indigo); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+  .project-link:hover { text-decoration: underline; }
+  .project-link svg { width: 13px; height: 13px; }
+
+  /* ================================================================
+     EVERLAKE MEDALLION ARCHITECTURE SECTION
+  ================================================================ */
+  #everlake { background: #070F1D; }
+  #everlake .section-label { color: #818CF8; }
+  #everlake .section-label::after { background: #818CF8; }
+  #everlake .section-title { color: #F1F5F9; }
+
+  .el-intro {
+    background: rgba(79,70,229,0.07); border: 1px solid rgba(129,140,248,0.22);
+    border-radius: 14px; padding: 2rem 2.5rem; margin-bottom: 3rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .el-intro-text h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: #F1F5F9; margin-bottom: 0.6rem; }
+  .el-intro-text p { font-size: 0.88rem; color: rgba(255,255,255,0.48); max-width: 580px; line-height: 1.75; }
+  .el-client-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em;
+    color: #A5B4FC; background: rgba(79,70,229,0.15); border: 1px solid rgba(129,140,248,0.25);
+    padding: 0.3rem 0.8rem; border-radius: 6px; display: inline-block; margin-bottom: 0.75rem;
+  }
+
+  .el-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+  .el-result-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.5rem; text-align: center; }
+  .el-result-card .rnum { font-family: 'DM Serif Display', serif; font-size: 2.4rem; color: #818CF8; display: block; line-height: 1; }
+  .el-result-card .rdesc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.4rem; line-height: 1.45; }
+
+  /* Medallion layers */
+  .medallion-heading { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(255,255,255,0.32); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .medallion-layers { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3rem; }
+  .medallion-layer {
+    border-radius: 12px; padding: 1.5rem;
+    display: grid; grid-template-columns: 5rem 1fr auto; gap: 1.5rem; align-items: start;
+    border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s;
+  }
+  .medallion-layer:hover { border-color: rgba(129,140,248,0.28); }
+  .medal-badge {
+    padding: 0.5rem 0.75rem; border-radius: 8px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.85rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem; flex-shrink: 0;
+  }
+  .medal-badge .medal-icon { font-size: 1.3rem; }
+  .medal-badge.bronze { background: rgba(180,83,9,0.18); color: #FCD34D; border: 1px solid rgba(180,83,9,0.35); }
+  .medal-badge.silver { background: rgba(100,116,139,0.2); color: #CBD5E1; border: 1px solid rgba(100,116,139,0.35); }
+  .medal-badge.gold   { background: rgba(161,98,7,0.2);  color: #FDE68A; border: 1px solid rgba(161,98,7,0.35); }
+  .medallion-info h4 { font-size: 0.95rem; font-weight: 600; color: #F1F5F9; margin-bottom: 0.3rem; }
+  .medallion-info p { font-size: 0.82rem; color: rgba(255,255,255,0.42); line-height: 1.6; }
+  .medallion-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: flex-end; padding-top: 0.15rem; }
+  .medallion-tag { font-size: 0.68rem; padding: 0.2rem 0.55rem; border-radius: 100px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); color: rgba(255,255,255,0.48); }
+
+  /* Subject areas */
+  .subject-heading { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(255,255,255,0.32); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+  .subject-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 1.1rem 1.25rem; }
+  .subject-num { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #818CF8; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+  .subject-card h4 { font-size: 0.88rem; font-weight: 600; color: #E2E8F0; margin-bottom: 0.35rem; }
+  .subject-card p { font-size: 0.76rem; color: rgba(255,255,255,0.38); line-height: 1.5; }
+
+  /* Modelling approach */
+  .approach-heading { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(255,255,255,0.32); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .approach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .approach-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 1.25rem; }
+  .approach-card h4 { font-size: 0.88rem; font-weight: 600; color: #E2E8F0; margin-bottom: 0.4rem; }
+  .approach-card p { font-size: 0.79rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+  .approach-badge { font-size: 0.68rem; font-weight: 600; color: #A5B4FC; background: rgba(79,70,229,0.12); border: 1px solid rgba(129,140,248,0.2); padding: 0.18rem 0.55rem; border-radius: 100px; display: inline-block; margin-bottom: 0.6rem; }
+
+  /* AWARDS */
+  #awards { background: var(--off-white); }
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .award-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; text-align: center; }
+  .award-card .award-year { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .award-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .award-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+  footer { background: var(--navy); color: rgba(255,255,255,0.48); text-align: center; padding: 2.5rem 8%; font-size: 0.82rem; }
+  footer a { color: #818CF8; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .el-results { grid-template-columns: 1fr; }
+    .medallion-layer { grid-template-columns: 4rem 1fr; }
+    .medallion-tags { display: none; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sri<span>P</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#everlake">Everlake</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Senior Data Architect &amp; Data Modelling Lead</div>
+  <h1>Srinivasa<br><em>Pesala</em></h1>
+  <p class="hero-subtitle">15+ years designing enterprise data architectures, dimensional models, and cloud lakehouses across Insurance and Retail industries. Currently leading the Everlake Life Insurance Data Lakehouse at NTT DATA, Irving TX.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">ERwin Data Modeler</span>
+    <span class="hero-badge">Medallion Architecture</span>
+    <span class="hero-badge">Dimensional Modelling</span>
+    <span class="hero-badge">Data Vault 2.0</span>
+    <span class="hero-badge">Azure Databricks</span>
+    <span class="hero-badge">Snowflake</span>
+    <span class="hero-badge">Unity Catalog</span>
+    <span class="hero-badge">MDM &amp; Governance</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:srinivasa.pesala@gmail.com" class="btn-primary">Get In Touch</a>
+    <a href="https://www.linkedin.com/in/srinivasa-p-069ba5127/" target="_blank" class="btn-outline">LinkedIn Profile</a>
+    <a href="https://github.com/srinivasapesala" target="_blank" class="btn-outline">GitHub ↗</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Data Models Delivered</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Certifications</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Senior Data Architect and Data Modelling Lead</strong> with 15+ years of experience designing enterprise-scale data architectures, dimensional models, and governed cloud lakehouses. I specialize in translating complex business requirements into production-grade physical schemas — from <strong>conceptual ERwin models through to Gold-layer star schemas running on Databricks and Snowflake</strong>.</p>
+      <p>At NTT DATA, I currently lead the data architecture and modelling workstream for <strong>Everlake Life Insurance</strong> — a full Medallion Lakehouse transformation on Azure Databricks and Microsoft Fabric, covering six insurance subject areas with ERwin enterprise data models, Unity Catalog governance, and MDM golden record strategy.</p>
+      <p>My cross-industry depth spans <strong>insurance</strong> (policy lifecycle, claims, reinsurance, actuarial) and <strong>retail</strong> (POS transactions, merchandise hierarchy, customer loyalty, inventory, omnichannel). I bring both the strategic view of an enterprise architect and the hands-on precision of a data modeller who writes DDL scripts, manages SCD logic, and gets schemas into production.</p>
+      <div class="about-contact">
+        <div class="contact-row">
+          <div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <a href="mailto:srinivasa.pesala@gmail.com">srinivasa.pesala@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/><path d="M1.61 4.9A2 2 0 0 1 3.59 2.71h3"/></svg></div>
+          <span>+1 925 917 5390</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <span>Irving, TX, USA</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <a href="https://www.linkedin.com/in/srinivasa-p-069ba5127/" target="_blank">linkedin.com/in/srinivasa-p-069ba5127</a>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+          <a href="https://github.com/srinivasapesala" target="_blank">github.com/srinivasapesala</a>
+        </div>
+      </div>
+    </div>
+    <div class="cert-chips">
+      <div class="cert-chip"><div class="cert-icon" style="background:#EEF2FF;">🤖</div><div><h4>AI-102 — Microsoft Certified Azure AI Engineer Associate</h4><p>Microsoft Azure</p></div></div>
+      <div class="cert-chip"><div class="cert-icon" style="background:#EEF2FF;">⚡</div><div><h4>AZ-900 — Microsoft Azure Fundamentals</h4><p>Microsoft Azure</p></div></div>
+      <div class="cert-chip"><div class="cert-icon" style="background:#F0FDF9;">🧵</div><div><h4>Fabric Data Engineer Associate</h4><p>Microsoft</p></div></div>
+      <div class="cert-chip"><div class="cert-icon" style="background:#FFF7ED;">🏅</div><div><h4>Databricks Certified Data Engineer Professional</h4><p>Databricks</p></div></div>
+      <div class="cert-chip"><div class="cert-icon" style="background:#EEF2FF;">☁️</div><div><h4>DP-203 — Microsoft Certified Data Engineer Associate</h4><p>Microsoft Azure</p></div></div>
+      <div class="cert-chip"><div class="cert-icon" style="background:#FDF4FF;">💠</div><div><h4>IBM Certified Solution Developer — DataStage V7.5</h4><p>IBM WebSphere IIS Enterprise Edition</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Core Expertise</div>
+  <h2 class="section-title" style="color:white;">Technical Skills</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(79,70,229,0.2);">📐</div><h3>Data Architecture & Modelling</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Conceptual / Logical / Physical</span><span class="skill-tag">Dimensional Modelling</span><span class="skill-tag">Star Schema</span><span class="skill-tag">Snowflake Schema</span><span class="skill-tag">Data Vault 2.0</span><span class="skill-tag">3NF</span><span class="skill-tag">SCD Types 1–4</span><span class="skill-tag">Fact & Dimension Design</span><span class="skill-tag">Conformed Dimensions</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(79,70,229,0.2);">🛠️</div><h3>Modelling Tools</h3></div>
+      <div class="skill-tags"><span class="skill-tag">ERwin Data Modeler</span><span class="skill-tag">ER/Studio Data Architect</span><span class="skill-tag">SQL Developer Data Modeler</span><span class="skill-tag">dbdiagram.io</span><span class="skill-tag">LucidChart</span><span class="skill-tag">Microsoft Visio</span><span class="skill-tag">dbt</span><span class="skill-tag">draw.io</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(13,148,136,0.2);">🏗️</div><h3>Lakehouse & DW Architecture</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Medallion Architecture</span><span class="skill-tag">Kimball Methodology</span><span class="skill-tag">Inmon Architecture</span><span class="skill-tag">Data Vault 2.0</span><span class="skill-tag">Delta Live Tables</span><span class="skill-tag">ODS Design</span><span class="skill-tag">Data Mart Design</span><span class="skill-tag">Staging Layer</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(217,119,6,0.2);">☁️</div><h3>Cloud Data Platforms</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Azure Databricks</span><span class="skill-tag">Microsoft Fabric</span><span class="skill-tag">Snowflake</span><span class="skill-tag">Azure Synapse</span><span class="skill-tag">ADLS Gen2</span><span class="skill-tag">Azure Data Factory</span><span class="skill-tag">Unity Catalog</span><span class="skill-tag">Delta Lake</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(79,70,229,0.2);">🏛️</div><h3>Data Governance & MDM</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Master Data Management</span><span class="skill-tag">Golden Record Design</span><span class="skill-tag">Data Lineage</span><span class="skill-tag">Azure Purview</span><span class="skill-tag">Unity Catalog</span><span class="skill-tag">Business Glossary</span><span class="skill-tag">Data Dictionary</span><span class="skill-tag">Reference Data Management</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(13,148,136,0.2);">🏢</div><h3>Industry Domains</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Insurance (Policy, Claims, Reinsurance)</span><span class="skill-tag">Retail (POS, Merchandise, Loyalty)</span><span class="skill-tag">Healthcare (HIPAA)</span><span class="skill-tag">Financial Services</span><span class="skill-tag">Supply Chain</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(217,119,6,0.2);">⚙️</div><h3>ETL / ELT & Integration</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Azure Data Factory</span><span class="skill-tag">IBM DataStage</span><span class="skill-tag">PySpark</span><span class="skill-tag">dbt</span><span class="skill-tag">Kafka</span><span class="skill-tag">Azure Service Bus</span><span class="skill-tag">Delta Live Tables</span><span class="skill-tag">REST APIs</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(79,70,229,0.2);">💻</div><h3>Programming & Query</h3></div>
+      <div class="skill-tags"><span class="skill-tag">SQL / T-SQL / PL-SQL</span><span class="skill-tag">Python</span><span class="skill-tag">PySpark</span><span class="skill-tag">Spark SQL</span><span class="skill-tag">DAX</span><span class="skill-tag">Power Query</span></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:rgba(13,148,136,0.2);">📊</div><h3>BI & Visualisation</h3></div>
+      <div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">SSRS</span><span class="skill-tag">Azure Analysis Services</span><span class="skill-tag">Tableau</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+
+    <!-- NTT DATA Current -->
+    <div class="timeline-item">
+      <div class="timeline-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">NTT DATA</span><span class="timeline-date">Nov 2024 – Present</span></div>
+        <div class="timeline-client">Client: Everlake Life Insurance</div>
+        <div class="timeline-role">Senior Data Architect & Lakehouse Lead · Irving, TX</div>
+        <ul>
+          <li><strong>Architected the Everlake Enterprise Data Lakehouse</strong> on Azure Databricks and Microsoft Fabric — full Medallion Architecture (Bronze / Silver / Gold) ingesting 20+ insurance source systems including policy administration, claims, reinsurance, actuarial, and agent distribution.</li>
+          <li><strong>Designed enterprise data models in ERwin</strong> across six insurance subject areas — Policy & Coverage, Claims & Reserving, Customer 360, Agent & Distribution, Reinsurance, and Financial Ledger — delivering full ERDs, data dictionary, and naming convention standards to the Chief Data Officer.</li>
+          <li><strong>Built Silver layer conformed models</strong> with SCD Type 2 for policy lifecycle, claims status history, and agent hierarchy using Delta Live Tables with automated data quality expectations and quarantine routing.</li>
+          <li><strong>Architected Gold layer Kimball star schemas</strong> — Claims Incurred, Premium Written, and Policyholder Activity facts with conformed Date, Product, Geography, and Agent dimensions, optimised with Z-ordering and liquid clustering.</li>
+          <li><strong>Led MDM strategy</strong> for Policy Master and Customer Master — survivorship rules, deduplication logic across 5 source systems, reducing data discrepancy incidents by ~55%.</li>
+          <li><strong>Implemented Unity Catalog governance</strong> — cataloguing 300+ Delta tables with lineage, PII classifications, and row-level security enforcing Everlake's access framework.</li>
+          <li><strong>Established data governance standards</strong> — business glossary of 150+ insurance KPIs (loss ratio, combined ratio, IBNR reserves, earned premium) adopted across all engineering squads.</li>
+        </ul>
+        <div class="impact-badges">
+          <span class="impact-badge indigo">55% fewer data incidents</span>
+          <span class="impact-badge teal">300+ catalogued tables</span>
+          <span class="impact-badge gold">8 silos → 1 platform</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTT DATA 2022-2024 -->
+    <div class="timeline-item">
+      <div class="timeline-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">NTT DATA</span><span class="timeline-date">Mar 2022 – Oct 2024</span></div>
+        <div class="timeline-role">Data Architect – Enterprise Analytics Platform · Irving, TX</div>
+        <ul>
+          <li><strong>Designed 20+ subject area data models in ERwin and ER/Studio</strong> for a large-scale retail analytics modernisation — merchandise hierarchy, POS transactions, customer loyalty, inventory, promotions, vendor management, and store operations — with full data dictionary and naming conventions.</li>
+          <li><strong>Led Oracle-to-Snowflake migration</strong> — reverse-engineered 3NF physical models, redesigned as optimised Kimball star schemas with Data Vault 2.0 hubs, links, and satellites for the integration layer, reducing query execution time by ~45%.</li>
+          <li><strong>Designed canonical retail data model</strong> — snowflaked merchandise hierarchy (Dept → Class → Subclass → SKU), SCD Type 2 product and customer dimensions, and conformed Date, Store, and Geography dimensions.</li>
+          <li><strong>Produced source-to-target mapping specifications</strong> for 15+ upstream systems (Oracle ERP, SAP merchandising, Shopify, loyalty, POS) with transformation rules and surrogate key strategies.</li>
+          <li><strong>Implemented Unity Catalog</strong> with lineage, ownership, and row-level access controls aligned to the approved enterprise data model.</li>
+        </ul>
+        <div class="impact-badges">
+          <span class="impact-badge indigo">~45% query time reduction</span>
+          <span class="impact-badge teal">20+ subject areas modelled</span>
+          <span class="impact-badge gold">15+ system integrations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NTT DATA 2021-2022 -->
+    <div class="timeline-item">
+      <div class="timeline-dot teal"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">NTT DATA</span><span class="timeline-date">Nov 2021 – Feb 2022</span></div>
+        <div class="timeline-role">Data Architect – Healthcare Lakehouse · Pleasanton, CA</div>
+        <ul>
+          <li><strong>Designed HIPAA-compliant data models</strong> covering patient encounters, clinical events, lab results, and provider hierarchies using dimensional modelling on Azure Databricks Delta Lake.</li>
+          <li><strong>Architected SCD Type 2 patient and provider dimensions</strong> with Delta merge patterns, Z-ordering, and partitioning strategies for analytical query performance.</li>
+          <li><strong>Designed PII classification model</strong> across 40+ tables with column-level encryption and dynamic data masking aligned to HIPAA requirements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Infosys 2020-2021 -->
+    <div class="timeline-item">
+      <div class="timeline-dot teal"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">Infosys Ltd</span><span class="timeline-date">Mar 2020 – Oct 2021</span></div>
+        <div class="timeline-role">Data Architect – Cloud Analytics & Data Modelling · Pleasanton, CA</div>
+        <ul>
+          <li><strong>Designed Snowflake star schemas</strong> for a global speciality retailer — snowflaked product hierarchy (Division → Dept → Class → Subclass → SKU), conformed Date and Geography dimensions, and POS sales, returns, markdowns, and promotions fact tables.</li>
+          <li><strong>Created physical data models in ERwin</strong> — forward-engineered Snowflake DDL scripts with clustering key recommendations, materialised view definitions, and index strategies, reducing reporting query times by ~40%.</li>
+          <li><strong>Designed source-to-target mappings</strong> for 12 retail systems (Oracle ERP, SAP merchandising, Shopify, loyalty platform, POS) with SCD Type 2 for product master and customer master.</li>
+          <li><strong>Implemented enterprise data governance framework</strong> — business glossary for 200+ retail KPIs (sell-through rate, inventory turns, GMROI, basket size, CLV) with data ownership across product, store, and customer domains.</li>
+          <li><strong>Designed MDM golden record model</strong> for Product Master and Customer Master — survivorship rules, deduplication logic, and reference data governance for product codes and customer segment classifications.</li>
+        </ul>
+        <div class="impact-badges">
+          <span class="impact-badge indigo">~40% query improvement</span>
+          <span class="impact-badge teal">200+ KPI glossary</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infosys 2018-2020 -->
+    <div class="timeline-item">
+      <div class="timeline-dot gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">Infosys Ltd</span><span class="timeline-date">Nov 2018 – Aug 2020</span></div>
+        <div class="timeline-role">Senior Data Engineer – Integration & ETL · Pleasanton, CA</div>
+        <ul>
+          <li><strong>Designed ETL framework in IBM DataStage</strong> for retail ERP, POS, and CRM integration — parameterised job templates, metadata-driven pipelines, and reusable transformation routines.</li>
+          <li><strong>Developed physical data models and DDL scripts</strong> for staging, ODS, and retail data mart layers — applying 3NF for ODS and dimensional modelling for analytical marts with inventory snapshot facts and SCD Type 1/2 customer and product dimensions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Infosys 2014-2018 -->
+    <div class="timeline-item">
+      <div class="timeline-dot gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">Infosys Ltd</span><span class="timeline-date">Nov 2014 – Oct 2018</span></div>
+        <div class="timeline-role">Data Engineer – Data Warehouse & ETL · Pleasanton, CA</div>
+        <ul>
+          <li><strong>Designed and maintained warehouse models in ERwin</strong> for retail and financial clients — logical ERDs, physical schemas, schema change control, and data dictionary documentation.</li>
+          <li><strong>Built dimensional models</strong> for sales, inventory, and financial reporting — conformed dimensions, degenerate dimensions, aggregate facts, and periodic snapshot fact tables for Power BI and SSRS reporting.</li>
+          <li><strong>Implemented SCD Type 1 and Type 2</strong> for product master, store hierarchy, and customer segment dimensions from Oracle, DB2, and SQL Server sources.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Infosys early -->
+    <div class="timeline-item">
+      <div class="timeline-dot gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="6"/></svg></div>
+      <div class="timeline-body">
+        <div class="timeline-meta"><span class="timeline-company">Infosys Ltd</span><span class="timeline-date">Jan 2010 – Oct 2014</span></div>
+        <div class="timeline-role">Data Engineer / ETL Developer · Hyderabad, India</div>
+        <ul>
+          <li><strong>Supported data warehouse and data mart implementations</strong> — assisting in logical and physical ERD design, referential integrity constraints, and data dictionary documentation for retail and manufacturing clients.</li>
+          <li><strong>Developed ETL pipelines and transformation scripts</strong> for financial and retail data warehouse projects, building data validation and reconciliation frameworks.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <h2 class="section-title">Key Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-top indigo"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Insurance · NTT DATA</div>
+        <h3>Everlake Life Insurance — Enterprise Medallion Lakehouse</h3>
+        <p>End-to-end data architecture and Medallion Lakehouse on Azure Databricks. ERwin enterprise models across 6 insurance subject areas. Bronze / Silver / Gold layers with Delta Live Tables, Unity Catalog governance, and MDM golden record strategy. Replaced 8 siloed reporting systems.</p>
+        <div class="project-tags"><span class="project-tag">ERwin</span><span class="project-tag">Medallion Architecture</span><span class="project-tag">Azure Databricks</span><span class="project-tag">Delta Live Tables</span><span class="project-tag">Unity Catalog</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top teal"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Retail · NTT DATA / Infosys</div>
+        <h3>Retail DW Modernisation — Oracle to Snowflake</h3>
+        <p>Led data architecture for migration of a legacy Oracle data warehouse to Snowflake for a global speciality retailer. Reverse-engineered 3NF models in ERwin, redesigned as Kimball star schemas with Data Vault 2.0. Delivered 20+ subject area models and S2T mappings for 15 source systems. ~45% query time reduction, ~30% storage cost saving.</p>
+        <div class="project-tags"><span class="project-tag">ERwin</span><span class="project-tag">Kimball</span><span class="project-tag">Data Vault 2.0</span><span class="project-tag">Snowflake</span><span class="project-tag">ADF</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top gold"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Healthcare · NTT DATA</div>
+        <h3>Healthcare AI Lakehouse — HIPAA Data Model</h3>
+        <p>Architected HIPAA-compliant data model on Azure Databricks Delta Lake covering patient, provider, encounter, clinical event, lab result, and claims domains. PII classification model across 40+ tables with column-level masking and Unity Catalog lineage.</p>
+        <div class="project-tags"><span class="project-tag">Delta Lake</span><span class="project-tag">HIPAA Compliance</span><span class="project-tag">SCD Type 2</span><span class="project-tag">PII Masking</span><span class="project-tag">Unity Catalog</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top navy"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Retail · Infosys</div>
+        <h3>Enterprise Data Governance & MDM Programme</h3>
+        <p>Built enterprise data governance framework — business glossary (200+ retail KPI definitions), data ownership model, and MDM golden record rules for product master and customer master. Implemented Azure Purview cataloguing 500+ data assets with lineage and classifications. ~60% reduction in data quality incidents.</p>
+        <div class="project-tags"><span class="project-tag">MDM</span><span class="project-tag">Azure Purview</span><span class="project-tag">Business Glossary</span><span class="project-tag">Data Lineage</span><span class="project-tag">Governance</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top blue"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Retail · Infosys</div>
+        <h3>Retail Star Schema — Snowflake Physical Model</h3>
+        <p>Designed comprehensive Snowflake star schema for a global retailer — snowflaked merchandise hierarchy, SCD Type 2 product and customer dimensions, and POS/returns/promotions fact tables. ERwin physical models with forward-engineered DDL, clustering keys, and materialised views. ~40% reporting query improvement.</p>
+        <div class="project-tags"><span class="project-tag">ERwin</span><span class="project-tag">Star Schema</span><span class="project-tag">Snowflake</span><span class="project-tag">SCD Type 2</span><span class="project-tag">DDL</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top indigo"></div>
+      <div class="project-card-body">
+        <div class="project-domain">Cross-Domain · NTT DATA</div>
+        <h3>Real-Time Streaming Data Architecture</h3>
+        <p>Designed event-driven data architecture using Kafka and Azure Service Bus for real-time POS transaction ingestion, inventory updates, and pricing feeds. Canonical message schemas, source-to-target mappings, and Bronze landing layer design for continuous data ingestion into the Lakehouse.</p>
+        <div class="project-tags"><span class="project-tag">Kafka</span><span class="project-tag">Azure Service Bus</span><span class="project-tag">Event-Driven</span><span class="project-tag">ADF</span><span class="project-tag">Delta Lake</span></div>
+        <a href="https://github.com/srinivasapesala" class="project-link" target="_blank">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EVERLAKE MEDALLION ARCHITECTURE -->
+<section id="everlake">
+  <div class="section-label">Featured Architecture</div>
+  <h2 class="section-title">Everlake Medallion Lakehouse</h2>
+
+  <!-- Intro -->
+  <div class="el-intro">
+    <div class="el-intro-text">
+      <div class="el-client-badge">CLIENT — EVERLAKE LIFE INSURANCE  ·  NTT DATA  ·  2024–PRESENT</div>
+      <h3>Enterprise Insurance Data Lakehouse</h3>
+      <p>Everlake's analytics landscape was fragmented across 8 siloed reporting systems with no single source of truth. This engagement delivered a governed, end-to-end enterprise data architecture — ERwin enterprise models, full Medallion Lakehouse on Azure Databricks, Unity Catalog governance, and MDM golden record strategy — replacing the silos with one trusted analytical platform serving actuarial, finance, claims, and executive reporting consumers.</p>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="el-results">
+    <div class="el-result-card"><span class="rnum">55%</span><div class="rdesc">Reduction in data discrepancy incidents via MDM golden record strategy</div></div>
+    <div class="el-result-card"><span class="rnum">20+</span><div class="rdesc">Insurance source systems ingested through unified Medallion Architecture</div></div>
+    <div class="el-result-card"><span class="rnum">300+</span><div class="rdesc">Delta tables catalogued with lineage, PII classification, and access governance</div></div>
+  </div>
+
+  <!-- Medallion Layers -->
+  <div class="medallion-heading">Medallion Architecture — Three Layers</div>
+  <div class="medallion-layers">
+
+    <div class="medallion-layer">
+      <div class="medal-badge bronze"><span class="medal-icon">🥉</span>Bronze</div>
+      <div class="medallion-info">
+        <h4>Raw Ingestion Layer</h4>
+        <p>Raw landing zone for all 20+ Everlake source systems — policy flat files, claims XML, actuarial CSVs, mainframe extracts, and agent API feeds. Delta table schemas designed with source partitioning by ingestion date and source system. Schema evolution policies allow upstream format changes without pipeline disruption. No transformations applied — data preserved exactly as received for full auditability and reprocessing capability.</p>
+      </div>
+      <div class="medallion-tags">
+        <span class="medallion-tag">Delta Lake</span><span class="medallion-tag">Schema Evolution</span><span class="medallion-tag">Source Partitioning</span><span class="medallion-tag">ADF Ingestion</span>
+      </div>
+    </div>
+
+    <div class="medallion-layer">
+      <div class="medal-badge silver"><span class="medal-icon">🥈</span>Silver</div>
+      <div class="medallion-info">
+        <h4>Conformed & Cleansed Layer</h4>
+        <p>Cleansed, deduplicated, and conformed subject-area schemas with full business rule application. SCD Type 2 implemented for policy lifecycle tracking, claims status history, and agent hierarchy changes. Delta Live Tables pipelines with automated data quality expectations — rows failing validation routed to quarantine tables with expectation metadata for investigation. This is the trusted layer consumed by the data science team for ML feature engineering.</p>
+      </div>
+      <div class="medallion-tags">
+        <span class="medallion-tag">Delta Live Tables</span><span class="medallion-tag">SCD Type 2</span><span class="medallion-tag">DQ Expectations</span><span class="medallion-tag">Quarantine Routing</span>
+      </div>
+    </div>
+
+    <div class="medallion-layer">
+      <div class="medal-badge gold"><span class="medal-icon">🥇</span>Gold</div>
+      <div class="medallion-info">
+        <h4>Business-Ready Dimensional Layer</h4>
+        <p>Kimball star schema dimensional models optimised for BI and actuarial reporting. Three core fact tables: Claims Incurred (claim events, reserves, payments), Premium Written (policy premium by product and distribution channel), and Policyholder Activity (renewals, lapses, endorsements). Conformed dimensions: Date, Product/Coverage, Geography, Agent, and Insured. Z-ordering and liquid clustering applied on query predicate columns — Power BI report load times reduced by ~50%.</p>
+      </div>
+      <div class="medallion-tags">
+        <span class="medallion-tag">Kimball Star Schema</span><span class="medallion-tag">Z-Ordering</span><span class="medallion-tag">Liquid Clustering</span><span class="medallion-tag">Power BI</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Insurance Subject Areas -->
+  <div class="subject-heading">ERwin Enterprise Data Model — 6 Insurance Subject Areas</div>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <div class="subject-num">SA — 01</div>
+      <h4>Policy &amp; Coverage</h4>
+      <p>Policy master, coverage types, riders, endorsements, premium schedules, effective dating, and policy lifecycle states.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-num">SA — 02</div>
+      <h4>Claims &amp; Reserving</h4>
+      <p>Claim events, loss types, reserve movements, adjuster assignments, payment history, IBNR calculations, and subrogation.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-num">SA — 03</div>
+      <h4>Customer 360 / Insured</h4>
+      <p>Insured master, beneficiaries, contact preferences, policy relationships, and customer segment classifications with MDM golden record.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-num">SA — 04</div>
+      <h4>Agent &amp; Distribution</h4>
+      <p>Agent hierarchy, licensing, commission structures, production targets, agency relationships, and territory assignments.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-num">SA — 05</div>
+      <h4>Reinsurance</h4>
+      <p>Treaty and facultative reinsurance contracts, cession percentages, retention limits, premium ceded, and recoverable tracking.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-num">SA — 06</div>
+      <h4>Financial Ledger</h4>
+      <p>General ledger entries, cost centre allocations, premium accounting, loss reserves, investment income, and statutory reporting dimensions.</p>
+    </div>
+  </div>
+
+  <!-- Modelling Approach -->
+  <div class="approach-heading">Data Modelling Approach &amp; Governance</div>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <div class="approach-badge">ERwin Data Modeler</div>
+      <h4>Conceptual → Physical</h4>
+      <p>Full three-tier modelling lifecycle in ERwin — conceptual entity-relationship diagrams for stakeholder sign-off, logical normalised models for integration layer, and physical Delta Lake / Snowflake schemas with forward-generated DDL scripts.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-badge">Unity Catalog</div>
+      <h4>Governance & Lineage</h4>
+      <p>All 300+ Delta tables catalogued with business metadata, column-level PII classifications, data lineage from Bronze through Gold, ownership assignments, and row-level security policies — searchable by any team member.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-badge">MDM Strategy</div>
+      <h4>Golden Record Design</h4>
+      <p>Policy Master and Customer Master MDM — survivorship rules prioritising authoritative source systems, deduplication across 5 feeds, reference data governance for 50+ code tables, and business glossary of 150+ insurance KPI definitions.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-badge">Data Quality</div>
+      <h4>DQ Expectations Framework</h4>
+      <p>Delta Live Tables data quality expectations enforced at the Silver layer — nullability, referential integrity, value range, and format checks. Failed rows routed to quarantine with metadata. Quality scorecards surfaced to the CDO weekly.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-title">Education &amp; Awards</h2>
+  <div style="background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase;">Education</div>
+      <div style="font-weight: 700; font-size: 1rem; color: var(--navy);">Bachelor of Technology, Computer Science</div>
+      <div style="font-size: 0.87rem; color: var(--text-muted);">Rajeev Gandhi Memorial College of Engineering and Technology, India</div>
+    </div>
+    <div style="background: var(--off-white); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);">2009</div>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card"><div class="award-year">Nov 2024</div><h4>Constellation Award</h4><p>NTT DATA</p></div>
+    <div class="award-card"><div class="award-year">2016</div><h4>Inspire Award</h4><p>Infosys Ltd</p></div>
+    <div class="award-card"><div class="award-year">2013</div><h4>Dynamo Award</h4><p>Infosys Ltd</p></div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:0.5rem;">Srinivasa Pesala — Senior Data Architect &amp; Data Modelling Lead — Irving, TX</p>
+  <p>
+    <a href="mailto:srinivasa.pesala@gmail.com">srinivasa.pesala@gmail.com</a> &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/srinivasa-p-069ba5127/" target="_blank">LinkedIn</a> &nbsp;|&nbsp;
+    <a href="https://github.com/srinivasapesala" target="_blank">GitHub</a> &nbsp;|&nbsp;
+    +1 925 917 5390
+  </p>
+</footer>
+
+</body>
+</html>
